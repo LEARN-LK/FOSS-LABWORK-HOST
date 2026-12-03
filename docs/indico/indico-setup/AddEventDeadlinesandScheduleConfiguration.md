@@ -72,8 +72,7 @@ Once submissions are closed, reviewers have **9 days** to evaluate them.
 
 * Click **“Program [1] in the left sidebar.
 * Under “List of tracks and track groups”:
-
-  * Click **➕ Add track [2]**.
+* Click **➕ Add track [2]**.
 
   <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/program-02.png" width="530"> 
   

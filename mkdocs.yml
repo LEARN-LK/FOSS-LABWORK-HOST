@@ -78,7 +78,7 @@ nav:
       - Admin Tasks: indico/indico-setup/Admin.md
       - Event Creation: indico/indico-setup/CreateConferenceEvent.md
       - Assign Organizers & Permissions: indico/indico-setup/AddEventManagersAndAssignPermissions.md
-      - Event Configurations: indico/indico-setup/AddEventDeadlinesAndScheduleConfiguration.md
+      - Event Configurations: indico/indico-setup/AddEventDeadlinesandScheduleConfiguration.md
       - Registration Module: indico/indico-setup/RegistrationModule.md
       - Email Notifications: indico/indico-setup/EmailNotifications.md
       - Add Contributions: indico/indico-setup/AddContributions.md
