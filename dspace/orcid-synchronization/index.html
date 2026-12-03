@@ -1,0 +1,4664 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Integrate-ORCID-Sandbox/">
+      
+      
+        <link rel="next" href="../../wordpress/Practice-Wordpress/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.21">
+    
+    
+      
+        <title>ORCID Synchronization - FOSS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.2a3383ac.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#orcid-integration-with-learn-dspace-cris-8-synchronization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="FOSS" class="md-header__button md-logo" aria-label="FOSS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FOSS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ORCID Synchronization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="FOSS" class="md-nav__button md-logo" aria-label="FOSS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FOSS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Moodle
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Moodle
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/moodleReadme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Site Admin
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Site Admin
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/admin-guide/site-admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Moodle Admin Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/admin-guide/Practice-Moodle-VirtualBox%26UTM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Practice Moodle in VirtualBox
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/admin-guide/mdl-language-pack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Moodle language pack
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/admin-guide/Customize_Moodle_themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Customize Moodle Themes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/admin-guide/Configuring-Email-Outgoing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Configuring Email Outgoing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Manager Faculty Co Ordinator
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Manager Faculty Co Ordinator
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/managerfaculty/manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Moodle Manager
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/managerfaculty/Adding-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Adding users
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/managerfaculty/add/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Adding a Course Category
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Teacher
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            Teacher
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Assignment-activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Assignments
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Quizzes%26Questionnaires/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quizzes & Questionnaires
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Moodle-Virtual-Class-Room-%28Webinar%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Moodle-Virtual-Class-Room-(Webinar)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Interactive-content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Interactive Content
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Forum-activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Creating and Managing Forum
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Enable-Safe-Exam-Browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Enable Safe Exam Browser
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/SCORM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SCORM
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Feedback
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Survey-activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Surveys
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Attendance-activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Attendance/Reports
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Grading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Grading
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/VirtualProgrammingLab-VPL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Virtual Programming Lab - VPL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/mdl-board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Board - Plugin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/course-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Workplace Course Certificate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/Checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Checklist - Plugin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/completion-progress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Completion Progress - plugin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/bulk_enrolments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bulk Enrolments plugin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/TeachersGuide/New-Exabis-e-Portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exabis e-Portfolio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Student Guide
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Student Guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/StudentGuide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Getting Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/StudentGuide/Courses-Assignment-Quiz-Submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Navigating Courses,Submit the Assignment,Quiz Submission
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/StudentGuide/Submit-Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Submit the Forum
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/StudentGuide/feedback-Survey-Submission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Feedback activity,Survey Submission
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/StudentGuide/Join-VCR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Join in VCR Class Room
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moodle/StudentGuide/Safe-Exam-Browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Safe Exam Browser
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    DSpace
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            DSpace
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../siteadmin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Site Admin(Create Community,Sub-Community,Collection)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Community%26Collection-Admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Community and Collection Admin Roles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AddUserstoDSpace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Add Users and Assign Roles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Submitter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Submitter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reviewer_editor_finalEditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Reviewer & Editors
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Integrate-ORCID-Sandbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ORCID Sandbox + DSpace integration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ORCID Synchronization
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ORCID Synchronization
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-create-sample-research-works-in-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 1 – Create sample research works in ORCID
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1 – Create sample research works in ORCID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-11-sign-in-to-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.1 – Sign in to ORCID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-12-open-the-works-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.2 – Open the Works section
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-13-add-sample-journal-article" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.3 – Add sample journal article
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-14-verify-orcid-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.4 – Verify ORCID works
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-log-in-to-learn-dspace-cris-8-using-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 2 – Log in to LEARN DSpace-CRIS 8 using ORCID
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2 – Log in to LEARN DSpace-CRIS 8 using ORCID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-21-open-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2.1 – Open the repository
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-22-log-in-with-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2.2 – Log in with ORCID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-23-open-mydspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2.3 – Open MyDSpace
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-import-orcid-publications-into-dspace-cris-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 3 – Import ORCID publications into DSpace-CRIS 8
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 3 – Import ORCID publications into DSpace-CRIS 8">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-31-identify-the-external-source-import-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.1 – Identify the external-source import button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-32-select-orcid-as-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.2 – Select ORCID as the source
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-34-review-the-search-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.4 – Review the search results
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-35-select-and-import-the-orcid-publication" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.5 – Select and Import the ORCID Publication
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-36-select-the-destination-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.6 – Select the Destination Collection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-37-complete-the-submission-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.7 – Complete the Submission Details
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-38-review-and-deposit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.8 – Review and Deposit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-39-repository-approval-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.9 – Repository Approval Workflow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3.9 – Repository Approval Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-submitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 1 – Submitter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-2-reviewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 2 – Reviewer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 3 – Editor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-final-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 4 – Final Editor
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-310-verify-the-published-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.10 – Verify the Published Item
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    WordPress
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            WordPress
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wordpress/Practice-Wordpress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Practice WordPress
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wordpress/build-website1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Build Your Own Website
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wordpress/Site-Backup%26Restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Site-Backup & Restore
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Indico
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Indico
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/GeneralConferencePlanningProcess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conference Planing
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Indico Setup
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            Indico Setup
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/CreateAccountAndUpdateProfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Accounts & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/Admin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Admin Tasks
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/CreateConferenceEvent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Event Creation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/AddEventManagersAndAssignPermissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Assign Organizers & Permissions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/AddEventDeadlinesAndScheduleConfiguration.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Event Configurations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/RegistrationModule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Registration Module
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/EmailNotifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Email Notifications
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/AddContributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Add Contributions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/UploadPresentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Paper Submission
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/Certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Certificate
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/RoomBooking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Room Booking
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indico/indico-setup/Feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Feedback Form
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VCR
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            VCR
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Room & Session Management
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            Room & Session Management
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/Room%26Session%20Management/signintoVCR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sign in to vCR
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/Room%26Session%20Management/Create%26DeleteRoom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Create a vCR Room
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Instructor / Moderator Features
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Instructor / Moderator Features
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1" id="__nav_6_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Overview for Instructors (moderator / presenter)
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            Overview for Instructors (moderator / presenter)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1_1" id="__nav_6_3_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Room Management
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_3_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            Room Management
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Room%20Management/start%26Ending-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Start / End a Room and leave a room
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Room%20Management/Co-Host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Invite Co-Hosts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Room%20Management/waitingRoom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Enable / Disable Waiting Room (Guest Policy)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1_2" id="__nav_6_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Content Sharing
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            Content Sharing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/ContentSharing/uplord-ppt%26sharing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Upload / Manage Presentation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/ContentSharing/Sharing-External-Video%26whiteboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Share External Videos (e.g., YouTube)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1_3" id="__nav_6_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Participant Control
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            Participant Control
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Participant%20Control/Webinar-mood/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lock Viewer Features (e.g., private chat, mic, webcam, screen sharing)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Participant%20Control/visual-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Visual Assessment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/sharenote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shared Notes and Export Shared
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1_4" id="__nav_6_3_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Engagement Tools
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_3_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            Engagement Tools
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/Engagement%20Tools/polling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Start and Manage Polls
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/Engagement%20Tools/breakout-room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Create and Manage Breakout Rooms
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/Audio%26Captions/closed-caption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Launch and Manage Closed Captions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/Audio%26Captions/auto-caption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Use Auto Captions (Speech-to-Text)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1_5" id="__nav_6_3_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Monitoring & Reporting
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_3_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            Monitoring & Reporting
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Monitoring%26Reporting/participants-list%26dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    View and Download Participants List and Monitor Attendance and Engagement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3_1_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3_1_6" id="__nav_6_3_1_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Other Features
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_3_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            Other Features
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Other%20Features/fittopage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fit to Page (for presentation viewing)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Overview%20for%20Instructors/Other%20Features/Moodle%20Virtual%20Class%20Room%20%28Webinar%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Integrate with Moodle (course-linked sessions)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/Co-Host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Co-Host
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vcr/InstructorModerator%20Features/visual-assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Visual Assessment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    LTUBE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            LTUBE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ltube/enduserguide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    End User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    HandBrake
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            HandBrake
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handbrake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handbrake/Installing-HandBrake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installing HandBrake
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handbrake/Converting-Video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Converting Video
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handbrake/Adjusting-Settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Adjusting Basic Settings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handbrake/Troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thoubleshooting
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OBS
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            OBS
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obs/Installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obs/Setup%26Configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Setup & Configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OpenShot
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            OpenShot
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../openshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../openshot/User-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    User Interface
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../openshot/NewProject%26Importing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Starting a New Project & Importing Media
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../openshot/EnhancingVideo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Editing Workflow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../openshot/export-video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Exporting Video
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    LibreOffice
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            LibreOffice
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../libreoffice/libre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../libreoffice/writer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Writer
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../libreoffice/impress/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Impress
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    WebCrawlers
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            WebCrawlers
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webcrawlers/contactextract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Name & email Extract
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webcrawlers/cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Cleaning Emails
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../webcrawlers/combine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Combine Emails
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-create-sample-research-works-in-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 1 – Create sample research works in ORCID
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1 – Create sample research works in ORCID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-11-sign-in-to-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.1 – Sign in to ORCID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-12-open-the-works-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.2 – Open the Works section
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-13-add-sample-journal-article" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.3 – Add sample journal article
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-14-verify-orcid-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1.4 – Verify ORCID works
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-log-in-to-learn-dspace-cris-8-using-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 2 – Log in to LEARN DSpace-CRIS 8 using ORCID
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2 – Log in to LEARN DSpace-CRIS 8 using ORCID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-21-open-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2.1 – Open the repository
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-22-log-in-with-orcid" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2.2 – Log in with ORCID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-23-open-mydspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2.3 – Open MyDSpace
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-import-orcid-publications-into-dspace-cris-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      Part 3 – Import ORCID publications into DSpace-CRIS 8
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 3 – Import ORCID publications into DSpace-CRIS 8">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-31-identify-the-external-source-import-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.1 – Identify the external-source import button
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-32-select-orcid-as-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.2 – Select ORCID as the source
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-34-review-the-search-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.4 – Review the search results
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-35-select-and-import-the-orcid-publication" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.5 – Select and Import the ORCID Publication
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-36-select-the-destination-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.6 – Select the Destination Collection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-37-complete-the-submission-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.7 – Complete the Submission Details
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-38-review-and-deposit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.8 – Review and Deposit
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-39-repository-approval-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.9 – Repository Approval Workflow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 3.9 – Repository Approval Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stage-1-submitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 1 – Submitter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-2-reviewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 2 – Reviewer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-3-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 3 – Editor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage-4-final-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stage 4 – Final Editor
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-310-verify-the-published-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3.10 – Verify the Published Item
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="orcid-integration-with-learn-dspace-cris-8-synchronization"><strong>ORCID Integration with LEARN DSpace-CRIS 8 (synchronization)</strong></h1>
+<p><strong>LEARN DSpace-CRIS 8</strong></p>
+<p><a href="https://repo.ac.lk/?utm_source=chatgpt.com">repo.ac.lk</a></p>
+<h2 id="part-1-create-sample-research-works-in-orcid"><strong>Part 1 – Create sample research works in ORCID</strong></h2>
+<h3 id="step-11-sign-in-to-orcid"><strong>Step 1.1 – Sign in to ORCID</strong></h3>
+<ol>
+<li>Open <a href="https://orcid.org/?utm_source=chatgpt.com">https://orcid.org/</a></li>
+<li>Click <strong>Sign in</strong>.</li>
+<li>Enter your registered email address and password.</li>
+<li>Open your ORCID profile.</li>
+</ol>
+<p>Your ORCID iD will look like:</p>
+<p><code>0000-0000-0000-0000</code></p>
+<p>Keep this identifier available because you will use it when importing publications into DSpace.</p>
+<h3 id="step-12-open-the-works-section"><strong>Step 1.2 – Open the Works section</strong></h3>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-1.jpeg" alt="image" style="max-width: 100%;width: 450px;"></p>
+<p><a href="https://support.orcid.org/hc/en-us/articles/360006896874-Add-works-manually?utm_source=chatgpt.com">support.orcid.org</a></p>
+<ol>
+<li>Scroll down to the <strong>Works</strong> section.</li>
+<li>Click <strong>+ Add</strong>.</li>
+<li>Select <strong>Add work manually</strong>.</li>
+<li>The manual work-entry form will appear.</li>
+</ol>
+<p>ORCID recommends importing genuine research outputs from trusted sources where possible. Manual entry is useful for this controlled demonstration.&#x20;</p>
+<h3 id="step-13-add-sample-journal-article"><strong>Step 1.3 – Add sample journal article</strong></h3>
+<p>Use the following fictional record.</p>
+<p>Sample 01</p>
+<p><strong>Digital Transformation in Higher Education: Opportunities and Challenges</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work type</td>
+<td>Journal article</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Digital Transformation in Higher Education: Opportunities and Challenges</td>
+</tr>
+<tr>
+<td>Journal title</td>
+<td>Sample Journal of Educational Technology</td>
+</tr>
+<tr>
+<td>Publication date</td>
+<td>2025</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>English</td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Sri Lanka</td>
+</tr>
+<tr>
+<td>Visibility</td>
+<td>Everyone</td>
+</tr>
+</tbody>
+</table>
+<p>Do not enter an invented DOI or journal ISSN.</p>
+<p>Procedure:</p>
+<ol>
+<li>Select <code>Journal article</code>.</li>
+<li>Enter the title.</li>
+<li>Enter the journal name.</li>
+<li>Enter the publication date.</li>
+<li>Complete the available metadata.</li>
+<li>Set visibility to <strong>Everyone</strong>.</li>
+<li>Click <strong>Save changes</strong>.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-2.png" alt="image" style="max-width: 100%;width: 450px;">
+                                                   |</p>
+<h3 id="step-14-verify-orcid-works"><strong>Step 1.4 – Verify ORCID works</strong></h3>
+<p>After adding the records:</p>
+<ol>
+<li>Return to the ORCID profile.</li>
+<li>Scroll to Works.</li>
+<li>Confirm that  record are displayed.</li>
+<li>Check the visibility of each record.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-3.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<p><strong>Why is Everyone visibility important?</strong></p>
+<p>DSpace can retrieve public ORCID works using the ORCID API. Private or restricted works may not appear in the import results when the configured API does not have permission to read them.&#x20;</p>
+<h2 id="part-2-log-in-to-learn-dspace-cris-8-using-orcid"><strong>Part 2 – Log in to LEARN DSpace-CRIS 8 using ORCID</strong></h2>
+<h3 id="step-21-open-the-repository"><strong>Step 2.1 – Open the repository</strong></h3>
+<p>Open:</p>
+<p><a href="https://repo.ac.lk/?utm_source=chatgpt.com">LEARN Open Digital Repository</a></p>
+<h3 id="step-22-log-in-with-orcid"><strong>Step 2.2 – Log in with ORCID</strong></h3>
+<ol>
+<li>Click <strong>Log in</strong>.</li>
+<li>Select <strong>Log in with ORCID</strong>.</li>
+<li>Enter your ORCID credentials if requested.</li>
+<li>Review the authorization request.</li>
+<li>Authorize the repository.</li>
+<li>Return to LEARN DSpace.</li>
+</ol>
+<p>You should now be able to access MyDSpace.</p>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-4.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<h3 id="step-23-open-mydspace"><strong>Step 2.3 – Open MyDSpace</strong></h3>
+<p>Navigate to MyDSpace.</p>
+<h2 id="part-3-import-orcid-publications-into-dspace-cris-8"><strong>Part 3 – Import ORCID publications into DSpace-CRIS 8</strong></h2>
+<h3 id="step-31-identify-the-external-source-import-button"><strong>Step 3.1 – Identify the external-source import button</strong></h3>
+<p>In your actual MyDSpace screenshot, look at the two buttons to the right of the upload area.</p>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-5.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dark button with <code>+</code></td>
+<td>Create a new submission</td>
+</tr>
+<tr>
+<td>Document with right arrow</td>
+<td>Import from external sources</td>
+</tr>
+</tbody>
+</table>
+<p>Click the <strong>document-with-arrow button</strong>.</p>
+<h3 id="step-32-select-orcid-as-the-source"><strong>Step 3.2 – Select ORCID as the source</strong></h3>
+<ol>
+<li>Find the external source selection.</li>
+<li>Select <strong>ORCID</strong>.</li>
+<li>Enter your ORCID iD in the search field.</li>
+</ol>
+<p>Example:</p>
+<p><code>0000-0000-0000-0000</code></p>
+<p>4. Click <strong>Search</strong>.</p>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-6.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<p>The DSpace 8 ORCID documentation specifically describes this workflow: MyDSpace → Import from external sources → Publication → ORCID → search by ORCID iD.&#x20;</p>
+<h3 id="step-34-review-the-search-results"><strong>Step 3.4 – Review the search results</strong></h3>
+<p>If the import is successful, DSpace should retrieve your publicly available ORCID works.</p>
+<p>Expected sample results:</p>
+<table>
+<thead>
+<tr>
+<th>ORCID work</th>
+<th>Expected type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital Transformation in Higher Education</td>
+<td>Journal article</td>
+</tr>
+</tbody>
+</table>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-7.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<h2 id="step-35-select-and-import-the-orcid-publication">Step 3.5 – Select and Import the ORCID Publication</h2>
+<p>After searching with your ORCID iD, DSpace displays the available publication records.</p>
+<ol>
+<li>Find the following publication in the search results:</li>
+</ol>
+<p><strong>International Journal of Educational Technology</strong></p>
+<p>Publication date: <strong>2025-05-03</strong></p>
+<ol>
+<li>Select this publication.</li>
+<li>Click <strong>Start Submission</strong>.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-8.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<h2 id="step-36-select-the-destination-collection">Step 3.6 – Select the Destination Collection</h2>
+<p>After clicking Start Submission:</p>
+<ol>
+<li>Select the following collection:</li>
+</ol>
+<p><strong>Computer Science (Final Year Projects 2026)</strong></p>
+<ol>
+<li>The imported publication will now be added to the selected collection's submission workflow.</li>
+</ol>
+<p><strong>Important:</strong> Selecting the collection identifies where the repository item will be submitted. It is not yet publicly published.</p>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-9.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<h2 id="step-37-complete-the-submission-details">Step 3.7 – Complete the Submission Details</h2>
+<p>The submission form will appear.</p>
+<ol>
+<li>Fill in all required metadata fields.</li>
+<li>Enter the required publication and author information.</li>
+<li>Review the imported ORCID metadata.</li>
+<li>Correct or complete any missing information.</li>
+<li>Attach the required document/file.</li>
+<li>Verify that all mandatory fields have been completed.</li>
+</ol>
+<h2 id="step-38-review-and-deposit">Step 3.8 – Review and Deposit</h2>
+<p>Before submitting:</p>
+<ol>
+<li>Review all entered metadata.</li>
+<li>Check the attached document.</li>
+<li>Confirm that the information is accurate.</li>
+<li>Click <strong>Deposit</strong> to submit the item.</li>
+</ol>
+<p>The submission is now sent to the repository workflow for review and approval.</p>
+<p><img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-10.png" alt="image" style="max-width: 100%;width: 450px;"></p>
+<hr />
+<h2 id="step-39-repository-approval-workflow">Step 3.9 – Repository Approval Workflow</h2>
+<p>After the submitter deposits the item, it follows the configured DSpace editorial workflow.</p>
+<p>The item passes through the following stages:</p>
+<h3 id="stage-1-submitter">Stage 1 – Submitter</h3>
+<ul>
+<li>Completes the submission form.</li>
+<li>Enters the required metadata.</li>
+<li>Attaches the document.</li>
+<li>Reviews the submission.</li>
+<li>Clicks Deposit.</li>
+</ul>
+<p><strong>Result:</strong> The item enters the review workflow.</p>
+<h3 id="stage-2-reviewer">Stage 2 – Reviewer</h3>
+<ul>
+<li>Opens the submitted item.</li>
+<li>Reviews the metadata and attached document.</li>
+<li>Checks the submission details.</li>
+<li>Approves the submission.</li>
+</ul>
+<p><strong>Result:</strong> The item moves to the Editor.</p>
+<h3 id="stage-3-editor">Stage 3 – Editor</h3>
+<ul>
+<li>Reviews the item after the Reviewer approval.</li>
+<li>Checks the metadata and document.</li>
+<li>Approves the submission.</li>
+</ul>
+<p><strong>Result:</strong> The item moves to the Final Editor.</p>
+<h3 id="stage-4-final-editor">Stage 4 – Final Editor</h3>
+<ul>
+<li>Performs the final review.</li>
+<li>Verifies the submission information.</li>
+<li>Gives final approval.</li>
+</ul>
+<p><strong>Result:</strong> The item becomes published and publicly visible in the <strong>Computer Science (Final Year Projects 2026)</strong> collection.</p>
+<hr />
+<h2 id="step-310-verify-the-published-item">Step 3.10 – Verify the Published Item</h2>
+<p>After Final Editor approval:</p>
+<ol>
+<li>Open the LEARN DSpace repository.</li>
+<li>Navigate to <strong>Communities &amp; Collections</strong>.</li>
+<li>Open the relevant community.</li>
+<li>Select <strong>Computer Science (Final Year Projects 2026)</strong>.</li>
+<li>Find the published item.</li>
+<li>Open the item.</li>
+<li>Verify its metadata and attached document.</li>
+</ol>
+<p>The imported ORCID publication has now completed the repository submission and approval process and is publicly available.</p>
+<p><strong>Final Workflow:</strong></p>
+<p>ORCID Import → Select Publication → Start Submission → Select Collection → Complete Metadata → Attach File → Review → Deposit → Submitter → Reviewer Approval → Editor Approval → Final Editor Approval → Published and Publicly Visible.</p>
+<!--
+
+## **Part 4 – Find imported ORCID publications in DSpace**
+
+After importing the records, there are three places to investigate.
+
+### **Step 4.1 – MyDSpace**
+
+Return to MyDSpace.
+
+Check your submission/entity listing for the newly imported Publication records.
+
+Remember that your existing Person record and imported Publication records are different entity types.
+
+### **Step 4.2 – Research Outputs**
+
+Use the top navigation:
+
+`Research Outputs → Publications`
+
+[Open-source Repository Software: Transforming Digital Resources](https://images.openai.com/static-rsc-4/wQ9T8FeUueLse3Rw5R4Hw2ZyF9T2ciDvnTWoKb2Xz9qiHL3cBORIEyMixX9R8vFOZP4UKYwSl_Uy1KAUHKMcqj7awVUMS1Do3fOR_UA78uu09uc_miXCwq2zzmEJCMzZW0ywtqtUkzgjLiBk8UEHlmS8__ri9qI6DAF7Sc6_34Q?purpose=inline)
+
+[peerbits.com](https://www.peerbits.com/case-studies/open-source-repository-software-development.html?utm_source=chatgpt.com)
+
+1. Open Research Outputs.
+2. Select Publications if a submenu is available.
+3. Search using the sample publication title.
+4. Open the publication record.
+5. Review the metadata.
+
+
+
+## **Part 5 – Connect your DSpace researcher profile with ORCID**
+
+This is different from simply logging in with ORCID.
+
+### **Step 5.1 – Open your Person profile**
+
+1. Navigate to **People**.
+2. Search for your researcher profile.
+3. Open the Person detail page.
+
+Alternatively, use the existing Person record in MyDSpace and click **View**.
+
+### **Step 5.2 – Connect the profile**
+
+Look for an option such as:
+
+- Connect to ORCID
+- Connect your ORCID iD
+- ORCID connection
+
+If available:
+
+1. Click the connection option.
+2. Authorize the DSpace application on ORCID.
+3. Return to the Person profile.
+4. Verify that the authenticated ORCID iD is displayed.
+
+[DSpace standard Data model and DSpace-CRIS | PPTX](https://images.openai.com/static-rsc-4/Fn9Dl2QJoWkwggjP073naWy88hH1yMoeQo5IrvXpw62sQewFVkxIyHFkgQHDDmjEsbJYBIBL1uP4yVgQl_dqRrIaPpeKpMIUhj7kNLvlepjHNB4gClKJKjxYFKejC03gPM08Uv5r4UUvwTIUpaphR5qbTUw27Za3HVG3CpEjoOI?purpose=inline)
+
+[slideshare.net](https://www.slideshare.net/slideshow/dspace-standard-data-model-and-dspacecris/65936687?utm_source=chatgpt.com)
+
+The DSpace documentation specifies that researcher-profile linking is managed through the Person item detail page.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://wiki.lyrasis.org\&sz=32)
+
+LYRASIS Wiki
+
+
+
+### **Step 5.3 – Check the ORCID connection**
+
+Once connected, the Person profile should show the linked ORCID identifier.
+
+An authenticated ORCID connection is normally represented by the green ORCID iD icon on relevant publication landing pages.
+
+A manually entered, unconfirmed ORCID iD can instead be displayed with a grey icon.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://wiki.lyrasis.org\&sz=32)
+
+LYRASIS Wiki
+
+
+
+## **Part 6 – Synchronize publications from DSpace to ORCID**
+
+Now test the reverse direction.
+
+## **Bidirectional ORCID integration**
+
+**ORCID**
+
+Works / Publications
+
+Import
+
+**DSpace-CRIS 8**
+
+Publication / Person
+
+Export / Synchronization
+
+**ORCID**
+
+Updated Works
+
+### **Step 6.1 – Open synchronization preferences**
+
+After connecting your Person profile:
+
+1. Open your researcher profile.
+2. Look for ORCID synchronization preferences.
+3. Review the available synchronization options.
+4. Enable publication synchronization if available.
+
+Possible preferences include:
+
+- Biographical information
+- Publications
+- Projects / Funding
+
+### **Step 6.2 – Review the synchronization queue**
+
+DSpace can maintain a queue of information waiting to be synchronized with ORCID.
+
+If enabled:
+
+1. Open the synchronization queue.
+2. Review the publications awaiting synchronization.
+3. Select the required publication.
+4. Use the manual push option if available.
+5. Check the synchronization result.
+
+DSpace also supports automatic synchronization, which can run overnight when configured.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://wiki.lyrasis.org\&sz=32)
+
+LYRASIS Wiki
+
+
+
+### **Step 6.3 – Verify the result in ORCID**
+
+1. Open [https://orcid.org/](https://orcid.org/?utm_source=chatgpt.com)
+2. Sign in.
+3. Navigate to Works.
+4. Find the publication sent from DSpace.
+5. Check the source of the work.
+
+You should be able to distinguish works added manually by yourself from works added by an institutional service.
+
+### **Important: Requirements for reverse synchronization**
+
+There is a technical difference between importing from ORCID and pushing to ORCID.
+
+DSpace 8 documentation specifies that pushing a Publication to ORCID requires:
+
+- Publication title.
+- Valid publication type.
+- Publication date.
+- At least one supported external identifier.
+
+For example, a genuine DOI, ISBN, or repository Handle can be used when supported by the configured metadata mapping.
+
+**Do not invent identifiers for your fictional sample publications.** They can be useful for testing ORCID-to-DSpace import, but they may fail DSpace-to-ORCID validation. For reverse synchronization, use a genuine publication with a valid identifier.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://wiki.lyrasis.org\&sz=32)
+
+LYRASIS Wiki
+
+
+
+## **Part 7 – Technical configuration for LEARN administrators**
+
+If ORCID login and publication import are working but reverse synchronization is unavailable, the DSpace administrator should inspect the server configuration.
+
+| Configuration                             | Purpose                                        |
+| ----------------------------------------- | ---------------------------------------------- |
+| `local.cfg`                               | ORCID API credentials and integration settings |
+| `orcid.synchronization-enabled`           | Enables synchronization                        |
+| `orcidqueue`                              | Tracks synchronization events                  |
+| `config/modules/orcid.cfg`                | Maps DSpace metadata to ORCID                  |
+| `config/spring/api/external-services.xml` | Configures external import providers           |
+| `config/spring/api/orcid-services.xml`    | ORCID service and publication mappings         |
+
+The synchronization configuration includes:
+
+
+<pre><code>orcid.synchronization-enabled = true
+</code></pre>
+
+
+The event dispatcher must also include the ORCID queue consumer:
+
+
+<pre><code>event.dispatcher.default.consumers = versioning, discovery, eperson, orcidqueue
+</code></pre>
+
+
+These are configuration examples, not instructions to overwrite LEARN's existing settings. The administrator must preserve other configured consumers.
+
+
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>
