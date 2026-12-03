@@ -22,7 +22,8 @@ Keep this identifier available because you will use it when importing publicatio
 
 ### **Step 1.2 – Open the Works section**
 
-[Add works manually – ORCID](https://images.openai.com/static-rsc-4/pBG2QzMJKqe56VvB7osHDk51er3tBGAHkYBL9VWZUnubDpxiYDIhwmn9VonW6CItpqI6exPcjRPUFPam6_MTbJziQQq9eWjIxLs-VWzrMxnOX2ouUQ5HJlqyYWdvrNKC0JG8xNv_Iqlvx5nL5Bc_2eUV6g88uQmtu4IpC5TTmyo?purpose=inline)
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-1.jpeg" alt="image" style="max-width: 100%;width: 450px;">
+
 
 [support.orcid.org](https://support.orcid.org/hc/en-us/articles/360006896874-Add-works-manually?utm_source=chatgpt.com)
 
@@ -32,11 +33,6 @@ Keep this identifier available because you will use it when importing publicatio
 4. The manual work-entry form will appear.
 
 ORCID recommends importing genuine research outputs from trusted sources where possible. Manual entry is useful for this controlled demonstration.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://support.orcid.org\&sz=32)
-
-ORCID+1
-
 
 
 ### **Step 1.3 – Add sample journal article**
@@ -69,6 +65,7 @@ Procedure:
 6. Set visibility to **Everyone**.
 7. Click **Save changes**.
 
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-2.png" alt="image" style="max-width: 100%;width: 450px;">
                                                    |
 ### **Step 1.4 – Verify ORCID works**
 
@@ -76,20 +73,15 @@ After adding the records:
 
 1. Return to the ORCID profile.
 2. Scroll to Works.
-3. Confirm that all three records are displayed.
+3. Confirm that  record are displayed.
 4. Check the visibility of each record.
 
-[Hasta luego, adiós, Auf Wiedersehn, adiós… - ORCID](https://images.openai.com/static-rsc-4/7gyF8SNqJUfH31ZeZX9ut73DTqn1v7kBO-35JR1SfuiywE5eyP_RIYP6tndJQNncgNvRE308jXmmhEU40AP1YJplC-W5Hg5CJSz2wOzlnixXtzX3XnLxDHCb-SxLPqpJcYiIHKhPfzaXppKQObmwjop-hjT0YlCEejk1rVpWBsk?purpose=inline)
-
-[info.orcid.org](https://info.orcid.org/es/hasta-luego-adi%C3%B3s-auf-wiedersehn-adi%C3%B3s/?utm_source=chatgpt.com)
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-3.png" alt="image" style="max-width: 100%;width: 450px;">
 
 **Why is Everyone visibility important?**
 
 DSpace can retrieve public ORCID works using the ORCID API. Private or restricted works may not appear in the import results when the configured API does not have permission to read them.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://support.orcid.org\&sz=32)
-
-ORCID+1
 
 
 
@@ -112,35 +104,23 @@ Open:
 
 You should now be able to access MyDSpace.
 
-[HOW TO ENABLE LOGIN BY LDAP ACCOUNT - DSPACE 7](https://images.openai.com/static-rsc-4/QguLNytGJrH33xzplT78B4UHhRLcEVPsyEt1UH5rb2lHa5S311LoJHEd2ealH0gf97-uxWLQtqNILIH86fCDXdNLrjbNmrETIcbu2GftSQ8sl2W_V9-0aSWlUMVNujaOYTQeQi1Bcupm53LrH6qHR3h0sb--efLB24xAkgc0_ZE?purpose=inline)
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-4.png" alt="image" style="max-width: 100%;width: 450px;">
 
-[groups.google.com](https://groups.google.com/g/dspace-tech/c/4oD9QmR_cn8?utm_source=chatgpt.com)
 
 ### **Step 2.3 – Open MyDSpace**
 
 Navigate to MyDSpace.
 
-Your previously shared screenshot shows:
 
-- Drag-and-drop file upload.
-- New submission (+) button.
-- External-source import button.
-- Your submissions.
-- Existing Person record: Gayan Jayasinghe.
-
-This is the correct starting point for importing ORCID works.
 
 ## **Part 3 – Import ORCID publications into DSpace-CRIS 8**
 
-This is the main practical demonstration.
 
 ### **Step 3.1 – Identify the external-source import button**
 
 In your actual MyDSpace screenshot, look at the two buttons to the right of the upload area.
 
-[DSpace](https://images.openai.com/static-rsc-4/cvwX-0gelBSgAOUdaEJwzDR4tc2kcVBaKE2Sv1nwdrH2O86wZm6Y79lX3Q4p-AludFj71koNhSg1H7t2F8Vhse8gCMS4a2LvnbQZBudblqzRhDIN6rKy6feAcRT6r79lzqKGmj_vLY-qMjFLxxnWuXOsAwuwt81YgH-rsjW2jSU?purpose=inline)
-
-[dspace.kaunokolegija.lt](https://dspace.kaunokolegija.lt/instructions?utm_source=chatgpt.com)
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-5.png" alt="image" style="max-width: 100%;width: 450px;">
 
 | Button                    | Function                     |
 | ------------------------- | ---------------------------- |
@@ -149,18 +129,9 @@ In your actual MyDSpace screenshot, look at the two buttons to the right of the 
 
 Click the **document-with-arrow button**.
 
-### **Step 3.2 – Select the entity type**
 
-The external-source import interface should appear.
 
-1. Find the entity type selection.
-2. Select **Publication**.
-
-Why Publication?
-
-In DSpace-CRIS, a publication is a research output entity. ORCID represents the corresponding research output as a Work.
-
-### **Step 3.3 – Select ORCID as the source**
+### **Step 3.2 – Select ORCID as the source**
 
 1. Find the external source selection.
 2. Select **ORCID**.
@@ -172,15 +143,9 @@ Example:
 
 4\. Click **Search**.
 
-[Importing ORCID public... | Le Wiki de la Recherche UNIL](https://images.openai.com/static-rsc-4/EnJaPo_mFS6oUkYCZ0PIey1mX4laWLlgKFwR4iMIX8tmW7FgcQr4jWEVquoDfrIcRC28jIyTjJqQVfLvZ_f2KeAvbzSjSXP5XckWNkp7ZfFMeBr6RJDkzhoKFkkhkakA8RTbjyKl5_-l-Zo5i-TwC07LZtjiAJ5qvHY9v2Duq9g?purpose=inline)
-
-[wiki.unil.ch](https://wiki.unil.ch/recherche/books/user-guide/page/importing-orcid-publications-into-iris-from-an-external-source?utm_source=chatgpt.com)
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-6.png" alt="image" style="max-width: 100%;width: 450px;">
 
 The DSpace 8 ORCID documentation specifically describes this workflow: MyDSpace → Import from external sources → Publication → ORCID → search by ORCID iD.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://wiki.lyrasis.org\&sz=32)
-
-LYRASIS Wiki
 
 
 
@@ -194,10 +159,8 @@ Expected sample results:
 | ------------------------------------------------------------ | ---------------- |
 | Digital Transformation in Higher Education                   | Journal article  |
 
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-7.png" alt="image" style="max-width: 100%;width: 450px;">
 
-[ORCID Imports in Faculty Success | Watermark](https://images.openai.com/static-rsc-4/50jZ3AHW3U6RrWec0YPLwUStry_ycwRNCJ8ccwAL_zwltbSXvPtKONJkFD8HaTFkI5xv5HxuqqHarpO_CSIEtGsHxGGPM5ZCBp6BQiW0gGVzSsYX0RxUYKElfJlYuZPwiZtSh65gEbQyEcNACmlfKR0wSIuVtOhw-E4jFdWXasw?purpose=inline)
-
-[digitalmeasures.com](https://www.digitalmeasures.com/activity-insight/docs/orcid.html?utm_source=chatgpt.com)
 
 ### **Step 3.5 – Select and import**
 
