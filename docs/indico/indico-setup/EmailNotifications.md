@@ -1,14 +1,14 @@
 ## G – Setup Email Notifications
 
-This step helps you configure **automated email notifications** for your Indico conference (e.g., National Research Conference 2025) to keep participants and organizers informed at every stage.
+This step helps you configure **automated email notifications** for your Indico conference (e.g., National Research Conference 2027) to keep participants and organizers informed at every stage.
 
 ---
 
 ## 1: **Configure Registration Notifications**
 **Location**: Management Area → Registration → Configure
 
-1. Go to the **Management Area** of your event (e.g., National Research Conference 2025).
-2. Click **Registration [1]** in the left menu, then select **Manage [2]** in "NRC 2025 Participant Registration" form.
+1. Go to the **Management Area** of your event (e.g., National Research Conference 2027).
+2. Click **Registration [1]** in the left menu, then select **Manage [2]** in "NRC 2027 Participant Registration" form.
 
    <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/reg-email-notification-01.png" width="430">
    
@@ -41,7 +41,7 @@ This step helps you configure **automated email notifications** for your Indico 
    
     <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/reg-approve-01.png" width="430">
    
-2. Locate the pending registration **[3]**(e.g., Gayan Bandara, ID #2, submitted Jul 29, 2025, 02:20 PM).
+2. Locate the pending registration **[3]**(e.g., Gayan Bandara, ID #2, submitted Jul 29, 2027, 02:20 PM).
 3. Use the **Moderation [4]** dropdown to:
 
    <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/reg-approve-02.png" width="430">
@@ -111,20 +111,20 @@ This step helps you configure **automated email notifications** for your Indico 
 ---
 
 ### Example Scenario
-For **National Research Conference 2025** (held 18 Aug - 20 Aug 2025):
+For **National Research Conference 2027** (held 18 Aug - 20 Aug 2027):
 
 - **Pending Registration Notification** (sent to `gayan@learn.ac.lk`):
-  > *Subject: NRC 2025 – Registration Pending*  
+  > *Subject: NRC 2027 – Registration Pending*  
   > *Dear {registrant_full_name},*  
-  > *Your registration for the National Research Conference 2025 (18–20 Aug 2025) is pending approval. We will notify you once reviewed...*
+  > *Your registration for the National Research Conference 2027 (18–20 Aug 2027) is pending approval. We will notify you once reviewed...*
 
 - **Registration Approval** (after approving Gayan Bandara’s registration):
-  > *Subject: NRC 2025 – Registration Approved*  
+  > *Subject: NRC 2027 – Registration Approved*  
   > *Dear {registrant_full_name},*  
-  > *Your registration for the National Research Conference 2025 is approved. Event details: 18–20 Aug 2025...*
+  > *Your registration for the National Research Conference 2027 is approved. Event details: 18–20 Aug 2027...*
 
 - **Abstract Acceptance** (sent to a submitter):
-  > *Subject: NRC 2025 – Abstract Accepted*  
+  > *Subject: NRC 2027 – Abstract Accepted*  
   > *Dear {submitter_full_name},*  
   > *Your abstract titled "{abstract_title}" has been accepted for Session 3 on Aug 19.*
 

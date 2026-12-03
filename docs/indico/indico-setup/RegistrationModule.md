@@ -28,7 +28,7 @@ You'll see the screen just like your screenshot.
 
 | Field                          | Description                               | Example                                      |
 | ------------------------------ | ----------------------------------------- | -------------------------------------------- |
-| **Title [3]**                      | Name of the form                          | NRC 2025 Participant Registration            |
+| **Title [3]**                      | Name of the form                          | NRC 2027 Participant Registration            |
 | **Visibility to participants [4]** | Who can see the participant list          |  Recommended: *Hide all participants*       |
 | **Visibility to everyone [5]**     | Whether non-participants can see the list |  Recommended: *Hide all participants*       |
 | **Visibility duration [6]**        | How long the list is visible              | Leave as default (Permanent or adjust later) |
@@ -66,8 +66,8 @@ Click the **Start now or schedule opening** in the registration form:
 
 | Option                     | Example Configuration                |
 | -------------------------- | ------------------------------------ |
-| **Registration opens**     | Jul 1, 2025                          |
-| **Registration closes**    | Jul 23, 2025                         |
+| **Registration opens**     | Jul 1, 2027                          |
+| **Registration closes**    | Jul 23, 2027                         |
 <!--| **Max participants**       | 300                                  |
 | **Moderated registration** | Enabled if manual approval is needed | -->
 

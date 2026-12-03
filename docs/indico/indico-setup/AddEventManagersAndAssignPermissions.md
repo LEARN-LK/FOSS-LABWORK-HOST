@@ -15,12 +15,12 @@
 
     * Once they log in at least once, their account will exist in the system.
 
-2. Go to the homepage → Select the category **[1]**(e.g., University of Peradeniya **[1.1]**) 
+2. Go to the homepage → Select the category **[1]**(e.g., University of XYZ **[1.1]**) 
 
    
 <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/conference-basic-01.png" width="530">
 
-2.1 Click on your conference (e.g., National Research Conference 2025 **[2]**).
+2.1 Click on your conference (e.g., National Research Conference 2027 **[2]**).
 <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/conference-basic-01-1.png" width="530">
 
 2.2 Click the  pencil icon **[3]** (top-right) to open the Management Area.

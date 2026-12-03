@@ -21,8 +21,8 @@ To organize conferences by university and faculty/department structure, the LEAR
 
 4. Fill in the form:
 
-   * **Title**: `University of Peradeniya`
-   * **Description**: "Official category for events organized by University of Peradeniya"
+   * **Title**: `University of XYZ`
+   * **Description**: "Official category for events organized by University of XYZ"
 
      <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/category-02.png" width="730">
 
@@ -32,7 +32,7 @@ To organize conferences by university and faculty/department structure, the LEAR
 
 #### Step 2: Create Faculty and Department Subcategories
 
-1. Inside the **University of Peradeniya** category, again click **➕ Create subcategory**.
+1. Inside the **University of XYZ** category, again click **➕ Create subcategory**.
 
 2. Enter:
 
@@ -91,16 +91,16 @@ To organize conferences by university and faculty/department structure, the LEAR
 8. Verify the assignment by checking the **Room Booking** dashboard, where Mohan Bandara should now manage rooms like "Main Auditorium" under the category.  -->
 
 
----
+
 
 
 ### Updated Example Scenario
 
 - **LEARN Indico Admin**:
-  * - Creates top-level category: **University of Peradeniya**
+  * - Creates top-level category: **University of XYZ**
   * - Adds subcategory: **Faculty of Computing**
   * - Adds sub-subcategory: **Department of Computer Science**
-  * - Assigns **Dr. Silva** (UoP IT Coordinator) as the **Category Manager** for the Department of Computer Science.
+  * - Assigns **Dr. Silva** (XYZ IT Coordinator) as the **Category Manager** for the Department of Computer Science.
   * - Assigns **Mohan Bandara** as the **Location Manager** for room booking within the Department of Computer Science.
 
 - **Dr. Silva can now**:
@@ -111,4 +111,4 @@ To organize conferences by university and faculty/department structure, the LEAR
 - **Mohan Bandara can now**:
   * - Manage room bookings (e.g., "Main Auditorium") for events under the Department of Computer Science.
   * - Approve or reject booking requests and resolve conflicts using override permissions.
-  * - Ensure room availability aligns with the conference schedule (8 Sep - 13 Sep 2025).
+  * - Ensure room availability aligns with the conference schedule (8 Sep - 13 Sep 2027).

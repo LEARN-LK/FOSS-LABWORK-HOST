@@ -1,7 +1,7 @@
 
 ## **Scenario Used in This Guide**
 
-> The **University of Peradeniya, Faculty of Computing, Department of Computer Science** is planning to host the **National Research Conference 2025** using the LEARN-hosted Indico platform
+> The **University of Peradeniya, Faculty of Computing, Department of Computer Science** is planning to host the **National Research Conference 2027** using the LEARN-hosted Indico platform
 
 1. **Create a top-level category**:
    ➤ `University of Peradeniya`
@@ -47,7 +47,7 @@
 | Map academic units               | LEARN Admin creates sub-categories: `Faculty of Computing` → `Department of Computer Science` |
 | Assign department manager        | LEARN Admin assigns Dr. Silva as manager of `Department of Computer Science` category         |
 | Venue preparation                | LEARN Admin creates rooms/locations and assigns a Location Manager                            |
-| Create event (conference)        | Category Manager (Dr. Silva) creates `National Research Conference 2025`                      |
+| Create event (conference)        | Category Manager (Dr. Silva) creates `National Research Conference 2027`                      |
 | Collect abstracts                | Use **Call for Abstracts** module                                                             |
 | Schedule sessions                | Use **Timetable** and **Contributions**                                                       |
 | Register participants            | Use **Registration Forms**                                                                    |

@@ -3,7 +3,7 @@
 ### 1. **Log in and Open the Event**
 
 * Log into your Indico account.
-* From the dashboard, click **National Research Conference 2025** *(8 Sep – 13 Sep 2025)* to open the event page.
+* From the dashboard, click **National Research Conference 2027** *(8 Sep – 13 Sep 2027)* to open the event page.
 
 ### 2. **Enter the Management Area**
 
@@ -20,19 +20,19 @@
 
 <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/feedback-05.png" width="60%">
 
-* **Title 2.1**: *Feedback Form – National Research Conference 2025*
+* **Title 2.1**: *Feedback Form – National Research Conference 2027*
 * **Description 2.2**: *We value your feedback to improve future events. Please take a few minutes to complete this form.*
 * **Access**: Select **Registered users only 2.3** *(so only attendees can respond)*.
 <!-- **Availability**:
 
-  * **Start**: *12 Sep 2025, 9:00 AM +0530*
-  * **End**: *15 Sep 2025, 11:59 PM +0530* -->
+  * **Start**: *12 Sep 2027, 9:00 AM +0530*
+  * **End**: *15 Sep 2027, 11:59 PM +0530* -->
 * Click **Save**.
 
 
 ### 5. **Add Questions**
 
-* click on `Feedback Form – National Research Conference 2025' **Manage [3]** button
+* click on `Feedback Form – National Research Conference 2027' **Manage [3]** button
 
 <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/feedback-02.png" width="60%">
   

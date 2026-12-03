@@ -23,8 +23,8 @@ To define submission/review deadlines and build a day-by-day event program with 
 * Select **Call for Abstracts [2]** Click **Scheduler [3]**
 * Fill in:
 
-  * **Start date [4]**: When abstract submission begins (e.g., 2025-06-01)
-  * **End date [5]**: When abstract submission closes (e.g., 2025-07-15)
+  * **Start date [4]**: When abstract submission begins (e.g., 2027-06-01)
+  * **End date [5]**: When abstract submission closes (e.g., 2027-07-15)
   
  Click **Save [6]**
 
@@ -39,8 +39,8 @@ Management Area → Abstracts → Reviewing **[1]** Setting **[2]** Date (from-T
 
 🛠️ Set reviewing phase:
 
-* **Start Date**: `2025-07-16`
-* **Deadline**: `2025-07-25`
+* **Start Date**: `2027-07-16`
+* **Deadline**: `2027-07-25`
 
  **Example**:
 Once submissions are closed, reviewers have **9 days** to evaluate them.
@@ -154,12 +154,12 @@ Management Area → Abstracts → Contribution Types **[1]** → New Contributio
 
 | **Task**                   | **Date/Details**                  |
 | -------------------------- | --------------------------------- |
-| Conference Start           | Oct 5, 2025                       |
-| Conference End             | Oct 7, 2025                       |
-| Abstract Submission Opens  | Jun 1, 2025                       |
-| Abstract Submission Closes | Jul 15, 2025                      |
-| Review Period              | Jul 16 – Jul 25, 2025             |
-| Notification Date          | Jul 26, 2025 (via email)          |
+| Conference Start           | Oct 5, 2027                       |
+| Conference End             | Oct 7, 2027                       |
+| Abstract Submission Opens  | Jun 1, 2027                       |
+| Abstract Submission Closes | Jul 15, 2027                      |
+| Review Period              | Jul 16 – Jul 25, 2027             |
+| Notification Date          | Jul 26, 2027 (via email)          |
 | Contribution Types         | Oral, Poster                      |
 | Abstract Tracks            | AI, Environment, Medical Research |
 

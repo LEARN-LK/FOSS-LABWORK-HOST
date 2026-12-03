@@ -1,6 +1,6 @@
 ##  **Create the Conference Event**
 
-Once the university structure is created and a department-level manager is assigned, the **manager (e.g., Dr. Silva from the Department of Computer Science, Faculty of Computing, University of Peradeniya)** can create the conference event—such as the **National Research Conference 2025**—using the LEARN-hosted Indico platform.
+Once the university structure is created and a department-level manager is assigned, the **manager (e.g., Dr. Silva from the Department of Computer Science, Faculty of Computing, University of XYZ)** can create the conference event—such as the **National Research Conference 2027**—using the LEARN-hosted Indico platform.
 
 ---
 
@@ -9,7 +9,7 @@ Once the university structure is created and a department-level manager is assig
 1. Log in as **Dr. Silva**
 
 2. Navigate to the Indico category path:
-   `University of Peradeniya → Faculty of Computing → Department of Computer Science`
+   `University of XYZ → Faculty of Computing → Department of Computer Science`
 
 3. Click **“Create event” \[1]** → Choose **“Conference” \[2]**
 
@@ -17,8 +17,8 @@ Once the university structure is created and a department-level manager is assig
 
 4. Fill in the basic details **\[3]**:
 
-    * - **Title**: `National Research Conference 2025`
-    * - **Start/End Dates**: `August 20–22, 2025`
+    * - **Title**: `National Research Conference 2027`
+    * - **Start/End Dates**: `Aug 20–22, 2027`
     * - **Location**: Select predefined location (e.g., `UoP Main Hall`)
     * - **Timezone**: `Asia/Colombo`
 
@@ -46,8 +46,8 @@ To define essential public-facing information about the event shown on the confe
 
 1. Log in to the LEARN Indico site:   [indico Site](https://wsindico.learn.ac.lk/)
 2. Navigate to:
-   `University of Peradeniya → Faculty of Computing → Department of Computer Science`
-3. Click on your event (e.g., `National Research Conference 2025`)
+   `University of XYZ → Faculty of Computing → Department of Computer Science`
+3. Click on your event (e.g., `National Research Conference 2027`)
 4. Click the **pencil icon** (top-right) to open the **Management Area**
 
    <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/conference-basic-02.png" width="530">
@@ -62,14 +62,20 @@ To define essential public-facing information about the event shown on the confe
 
 | Field               | Description                                                          |
 | ------------------- | -------------------------------------------------------------------- |
-| **Title**           | Title of the event: *National Research Conference 2025*              |
+| **Title**           | Title of the event: *National Research Conference 2027*              |
 | **Category**        | Should show: *Department of Computer Science → Faculty of Computing* |
 | **Timezone**        | Set to: *Asia/Colombo*                                               |
-| **Start/End Dates** | Enter conference dates: *2025-08-20 to 2025-08-22*                   |
+| **Start/End Dates** | Enter conference dates: *2027-01-20 to 2027-01-22*                   |
 | **Logo**            | Upload official logo (e.g., university or conference)                |
 | **Theme**           | Choose theme (e.g., *Indico Material Theme*)                         |
 | **Description**     | Add a welcoming message or description of the conference             |
 | **Visibility**      | Set to **Public** (recommended), or restrict based on your need      |
+
+
+3. Update logo  and theme **Side menu bar → Custormization → layout**
+
+  <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/layout.png" width="330">
+
 
 ---
 
@@ -83,11 +89,11 @@ Click **Save** to apply all settings and display your updated event info.
 
 | Field           | Value                             |
 | --------------- | --------------------------------- |
-| **Title**       | National Research Conference 2025 |
-| **Dates**       | August 20–22, 2025                |
+| **Title**       | National Research Conference 2027 |
+| **Dates**       | AUG 20–22, 2027                |
 | **Timezone**    | Asia/Colombo                      |
-| **Logo**        | `nrc2025-logo.png` (uploaded)     |
-| **Description** | `Welcome to the National Research Conference 2025 hosted by the Department of Computer Science, Faculty of Computing, University of Peradeniya. This national event gathers researchers from across Sri Lanka to present and discuss new developments in science, technology, and innovation.`  |
+| **Logo**        | `nrc2027-logo.png` (uploaded)     |
+| **Description** | `Welcome to the National Research Conference 2027 hosted by the Department of Computer Science, Faculty of Computing, University of XYZ. This national event gathers researchers from across Sri Lanka to present and discuss new developments in science, technology, and innovation.`  |
 
 
 

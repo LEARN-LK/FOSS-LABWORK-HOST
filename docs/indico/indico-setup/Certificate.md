@@ -31,11 +31,11 @@ You’ll now see several customizable fields. Here's what each field does, with 
 | Field                        | Description                                     | Example                                                                                                                                    |
 | ---------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Document Title [1]**           | Title displayed on top of the certificate.      | `Certificate of Participation`                                                                                                             |
-| **Organizer Address [2]**        | Name and address of the organizing institution. | `University of Peradeniya, Faculty of Science, Peradeniya, Sri Lanka`                                                                      |
+| **Organizer Address [2]**        | Name and address of the organizing institution. | `University of XYZ, Faculty of Science, XYZ, Sri Lanka`                                                                      |
 | **Venue [3]**                    | Physical or virtual venue.                      | `University Senate Hall` or `Zoom Platform (Online)`                                                                                       |
 | **Logo [4]**                     | Upload a logo image.                            | *(Click “Upload Logo” and choose your image)*                                                                                              |
 | **Certificate Text [5]**         | Main certificate message, using dynamic tags.   | `This is to certify that {name} from {affiliation} has participated in the {event_title} held from {start_date} to {end_date} at {venue}.` |
-| **Place of Signature (1st) [6]** | Name and title of signatory 1.                  | `Dr. S.K. Perera\nChairperson – NRC 2025`                                                                                                  |
+| **Place of Signature (1st) [6]** | Name and title of signatory 1.                  | `Dr. S.K. Perera\nChairperson – NRC 2027`                                                                                                  |
 | **Place of Signature (2nd)** | Name and title of signatory 2.                  | `Prof. N. Jayasena\nDean – Faculty of Science`                                                                                             |
 | **Place of Signature (3rd)** | (Optional) Name and title of a third signatory. | `Mr. R. Gunasekara\nConference Secretary`                                                                                                  |
 
@@ -54,7 +54,7 @@ You’ll now see several customizable fields. Here's what each field does, with 
 ##  **Step 4: Generate Certificates for Participants**
 
  **Location:**
-**Management Area → Organization → Registration → NRC 2025 Participant Registration → Registrations List**
+**Management Area → Organization → Registration → NRC 2027 Participant Registration → Registrations List**
 
 ---
 
@@ -62,7 +62,7 @@ You’ll now see several customizable fields. Here's what each field does, with 
 
 2. Click **Registration [1]**.
 
-3. Under **List of Registration Forms**, locate and click on **NRC 2025 Participant Registration [2]**.
+3. Under **List of Registration Forms**, locate and click on **NRC 2027 Participant Registration [2]**.
 <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/sent-certificate-1.png" width="530">
 
 4. Click the **Registrations [3]** link to view the list of registered participants.
@@ -87,7 +87,7 @@ A popup window will appear. Now fill in the following fields:
 
 | Field                            | Description                                  | Example                                                                                                                         |
 | -------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **Document Template**            | Select the saved certificate template.       | `Certificate of Attendance – NRC 2025`                                                                                          |
+| **Document Template**            | Select the saved certificate template.       | `Certificate of Attendance – NRC 2027`                                                                                          |
 | **Document Title [6]**               | Title shown on the document.                 | `Certificate of Participation`                                                                                                  |
 | **Organizer Address [7]**            | Address of the organizing body.              | `LEARN, 65/5, Galle Road, Colombo 03, Sri Lanka`                                                                                |
 | **Venue [8]**                        | Event location.                              | `Zoom Online Platform` or `University Senate Hall`                                                                              |

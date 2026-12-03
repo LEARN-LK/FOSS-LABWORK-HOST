@@ -65,6 +65,7 @@ nav:
     - Submitter: dspace/Submitter.md
     - Reviewer & Editors: dspace/reviewer_editor_finalEditor.md
     - ORCID Sandbox + DSpace integration: dspace/Integrate-ORCID-Sandbox.md
+    - ORCID Synchronization : dspace/orcid-synchronization.md
   - WordPress:
     - Practice WordPress: wordpress/Practice-Wordpress.md
     - Build Your Own Website: wordpress/build-website1.md    

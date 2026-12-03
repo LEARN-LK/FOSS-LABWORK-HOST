@@ -7,7 +7,7 @@
  **Location:**  
 **Management Area → Contributions** or **Timetable**
 
-1. Log into the **Management Area** of the "National Research Conference 2025" event.
+1. Log into the **Management Area** of the "National Research Conference 2027" event.
 2. Click **Contributions [1]** in the left sidebar to view all contributions.
   <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/Material-01.png" width="830">
   
@@ -33,7 +33,7 @@ Within the contribution details page
    - Add a **description [6]** (e.g., “Poster for AI session”).
    - Set **access permissions [7]** using the protection icon (e.g., Public, Registered users, Managers).
    
-6\. Click **Upload [8]** to upload the material, then verify it appears with the correct timestamp (e.g., today’s date, August 01, 2025).
+6\. Click **Upload [8]** to upload the material, then verify it appears with the correct timestamp (e.g., today’s date, August 01, 2027).
 
 >  Multiple materials (e.g., Slides and Poster) can be added and will display on the event homepage with their upload dates.
 
@@ -63,7 +63,7 @@ Within the contribution details page
 
 ###  Notes
 - **File Limits**: Maximum file size depends on server settings (contact admin if uploads fail, e.g., files over 50MB).
-- **Time Sensitivity**: With 17 days until 18–20 Aug 2025 (as of 09:14 AM +0530 on August 01, 2025), upload materials promptly and remind speakers to submit by August 10–12.
+- **Time Sensitivity**: With 17 days until 18–20 Aug 2027 (as of 09:14 AM +0530 on August 01, 2027), upload materials promptly and remind speakers to submit by August 10–12.
 - **Permissions**: Only managers can upload by default; use **Roles** to delegate to speakers.
 - **Edits**: Materials can be updated or deleted anytime via the **Materials** tab using the **Edit** option.
 

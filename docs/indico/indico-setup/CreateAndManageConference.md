@@ -23,7 +23,7 @@ The **Timetable** is the heart of your Indico conference. It allows you to defin
    * Enter:
 
      * **Title**: e.g., “Opening Ceremony”
-     * **Date & Time**: e.g., **July 24, 2025, 08:30 AM**
+     * **Date & Time**: e.g., **July 24, 2027, 08:30 AM**
      * **Location**: Main Auditorium
    * Click **Create**
 
@@ -50,15 +50,15 @@ The **Timetable** is the heart of your Indico conference. It allows you to defin
 
 ---
 
-###  Example: National Research Conference 2025
+###  Example: National Research Conference 2027
 
 | **Date**      | **Time**      | **Session Block**       | **Contribution**         | **Speaker**            | **Location**    |
 | ------------- | ------------- | ----------------------- | ------------------------ | ---------------------- | --------------- |
-| July 24, 2025 | 08:30 – 09:30 | Opening Ceremony        | Welcome Speech           | Prof. Ruwan Abeysekera | Main Auditorium |
-| July 24, 2025 | 09:30 – 10:30 | Keynote Session 1       | Future of AI in Research | Dr. Anoma Perera       | Main Auditorium |
-| July 24, 2025 | 11:00 – 13:00 | Parallel Track: Science | 4 Paper Presentations    | Various Authors        | Hall A          |
-| July 24, 2025 | 13:00 – 13:30 | Break                   | Lunch Break              | —                      | Cafeteria       |
-| July 24, 2025 | 13:30 – 15:30 | Parallel Track: Tech    | 5 Paper Presentations    | Various Authors        | Hall B          |
+| July 24, 2027 | 08:30 – 09:30 | Opening Ceremony        | Welcome Speech           | Prof. Ruwan Abeysekera | Main Auditorium |
+| July 24, 2027 | 09:30 – 10:30 | Keynote Session 1       | Future of AI in Research | Dr. Anoma Perera       | Main Auditorium |
+| July 24, 2027 | 11:00 – 13:00 | Parallel Track: Science | 4 Paper Presentations    | Various Authors        | Hall A          |
+| July 24, 2027 | 13:00 – 13:30 | Break                   | Lunch Break              | —                      | Cafeteria       |
+| July 24, 2027 | 13:30 – 15:30 | Parallel Track: Tech    | 5 Paper Presentations    | Various Authors        | Hall B          |
 
 ---
 
@@ -103,14 +103,14 @@ Then you'll see the screen you uploaded. Here's how to configure it:
 *  Example:
 
   ```
-  We welcome abstracts related to Science, Technology, and Humanities for NRC 2025. Please ensure your submission is original and aligns with our tracks.
+  We welcome abstracts related to Science, Technology, and Humanities for NRC 2027. Please ensure your submission is original and aligns with our tracks.
   ```
 
 ---
 
 ###  Submission Options
 
-| Setting                   | Recommendation for NRC 2025                         |
+| Setting                   | Recommendation for NRC 2027                         |
 | ------------------------- | --------------------------------------------------- |
 | **Multiple tracks**       |  ON – Allow choosing from multiple research tracks |
 | **Require tracks**        |  ON – Must pick a track (Science/Tech/Humanities)  |
@@ -155,7 +155,7 @@ This appears right before the submission form.
  Example:
 
 ```
-1. Submit your abstract before July 15, 2025.
+1. Submit your abstract before July 15, 2027.
 2. Use formal academic language and keep it under 300 words.
 3. Upload supporting documents (if required).
 4. Select the appropriate track (Science, Tech, Humanities).
@@ -199,7 +199,7 @@ You'll see the screen just like your screenshot.
 
 | Field                          | Description                               | Example                                      |
 | ------------------------------ | ----------------------------------------- | -------------------------------------------- |
-| **Title [3]**                      | Name of the form                          | NRC 2025 Participant Registration            |
+| **Title [3]**                      | Name of the form                          | NRC 2027 Participant Registration            |
 | **Visibility to participants [4]** | Who can see the participant list          |  Recommended: *Hide all participants*       |
 | **Visibility to everyone [5]**     | Whether non-participants can see the list |  Recommended: *Hide all participants*       |
 | **Visibility duration [6]**        | How long the list is visible              | Leave as default (Permanent or adjust later) |
@@ -237,8 +237,8 @@ Click the **Start now or schedule opening** in the registration form:
 
 | Option                     | Example Configuration                |
 | -------------------------- | ------------------------------------ |
-| **Registration opens**     | Jul 1, 2025                          |
-| **Registration closes**    | Jul 23, 2025                         |
+| **Registration opens**     | Jul 1, 2027                          |
+| **Registration closes**    | Jul 23, 2027                         |
 <!--| **Max participants**       | 300                                  |
 | **Moderated registration** | Enabled if manual approval is needed | -->
 
@@ -281,7 +281,7 @@ Define the physical or virtual locations where your sessions will take place and
 ### **1. Navigate to the Rooms Module**
 
 1. **Open your Event**
-   Go to your event (e.g., *National Research Conference 2025*)
+   Go to your event (e.g., *National Research Conference 2027*)
 
 2. **Enter Management Area**
    Click the **gear icon** at the top right of the page to open the **Management Area**
@@ -304,7 +304,7 @@ Even if the **Rooms module** is not visible, you can still **manually add the ve
 
 ###  **Update Venue & Room in Event Settings (Manual Entry)**
 
-1. Go to your Event (e.g., *National Research Conference 2025*)
+1. Go to your Event (e.g., *National Research Conference 2027*)
 2. Click the **gear icon** (Management area)
 3. Under the **Settings** tab:
 4. Click the **pencil icon** next to the **Room** field 

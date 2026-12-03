@@ -4,7 +4,7 @@
 
 ##  Scenario:
 
-> **You** are a university lecturer planning to organize or attend the **"National Research Conference 2025"** hosted via Indico by LEARN.
+> **You** are a university lecturer planning to organize or attend the **"National Research Conference 2027"** hosted via Indico by LEARN.
 >
 > You want to access the conference site, register, submit an abstract, or even manage the event as an organizer.
 >
@@ -21,7 +21,7 @@
 
 ####  Example:
 
-> Prof. Lee, an invited reviewer from outside Sri Lanka, manually registers with his Gmail address and completes email verification. He is then added as an abstract reviewer for NRC 2025.
+> Prof. Lee, an invited reviewer from outside Sri Lanka, manually registers with his Gmail address and completes email verification. He is then added as an abstract reviewer for NRC 2027.
 
 ---
 
@@ -142,7 +142,7 @@ This sends a confirmation email to the address you provided.
 
 ####  Example:
 
-> Dr. Silva from the University of Peradeniya selects "University of Peradeniya" from the institution list and logs in with his university email and password. His Indico account is created automatically.
+> Dr. Silva from the University of XYZ selects "University of XYZ" from the institution list and logs in with his university email and password. His Indico account is created automatically.
 
 ---
 
@@ -169,7 +169,7 @@ Keeping your Indico profile updated ensures accurate participant records, certif
 
 ### Example:
 
-> Ms. Kumari, the conference coordinator from the University of Peradeniya, logs in to Indico via EduID. She updates her profile with her full name, role, and university affiliation. This helps the LEARN admin easily assign her as the manager of the NRC 2025 conference.
+> Ms. Kumari, the conference coordinator from the University of XYZ, logs in to Indico via EduID. She updates her profile with her full name, role, and university affiliation. This helps the LEARN admin easily assign her as the manager of the NRC 2027 conference.
 
 ---
 

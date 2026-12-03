@@ -1,7 +1,7 @@
 
-# Steps to Use Room Booking for “National Research Conference 2025”
+# Steps to Use Room Booking for “National Research Conference 2027”
 
-> This guide outlines how to set up and manage room bookings for the **National Research Conference 2025**, including how to add a location, assign permissions to a location manager (e.g., Dr. Silva), add a room, book a room, and optionally link it to the event timetable.
+> This guide outlines how to set up and manage room bookings for the **National Research Conference 2027**, including how to add a location, assign permissions to a location manager (e.g., Dr. Silva), add a room, book a room, and optionally link it to the event timetable.
 
 ---
 
@@ -9,7 +9,7 @@
 
 ### 1. Navigate to the Event
 - Log in to your Indico instance.
-- From the homepage or dashboard, find and select the event: **National Research Conference 2025**.
+- From the homepage or dashboard, find and select the event: **National Research Conference 2027**.
 
 ---
 
@@ -64,7 +64,7 @@
 
 #### i. Open Room Booking Administration
 1. Log in to Indico with admin rights.
-2. Go to the event: **National Research Conference 2025**.
+2. Go to the event: **National Research Conference 2027**.
 3. From the left sidebar, select **Room bookings**.
 4. On the right sidebar, click the **Administration** tab.
 
@@ -109,7 +109,7 @@ Fill in the required fields as follows:
    <img src="https://raw.githubusercontent.com/LEARN-LK/Indico/main/img/add-room-4.png" width="60%">
 
 - **Name**: `Main Auditorium`
-- **Site [11]**: `University of Peradeniya`
+- **Site [11]**: `University of XYZ`
 - **Building [12]**: `Arts Faculty Building`
 - **Floor [13]**: `1`
 - **Number [14]**: `001`

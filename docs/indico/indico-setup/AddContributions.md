@@ -1,7 +1,7 @@
-
+uo
 ##  **Part 3: J – Organize Contributions (Sessions, Presentations)**
 
-Contributions (e.g., talks, posters, papers) are the core components of your conference. As an organizer for the "National Research Conference 2025," you can manually add and organize them into sessions and the timetable, or enable abstract submissions for speakers to contribute.
+Contributions (e.g., talks, posters, papers) are the core components of your conference. As an organizer for the "National Research Conference 2027," you can manually add and organize them into sessions and the timetable, or enable abstract submissions for speakers to contribute.
 
 ---
 
