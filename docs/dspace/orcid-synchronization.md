@@ -162,20 +162,128 @@ Expected sample results:
 <img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-7.png" alt="image" style="max-width: 100%;width: 450px;">
 
 
-### **Step 3.5 – Select and import**
+## Step 3.5 – Select and Import the ORCID Publication
 
-1. Review the retrieved publications.
-2. Select the required records.
-3. Click the available **Import** or **Next** action.
-4. Review the publication metadata.
-5. Complete any required fields.
-6. Save or submit the records according to the displayed workflow.
+After searching with your ORCID iD, DSpace displays the available publication records.
 
-The available buttons and metadata fields can differ according to the LEARN configuration.
+1. Find the following publication in the search results:
 
-Expected result
+   **International Journal of Educational Technology**
 
-Your ORCID publication metadata should now be imported into DSpace as Publication entities.
+   Publication date: **2025-05-03**
+
+2. Select this publication.
+3. Click **Start Submission**.
+
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-8.png" alt="image" style="max-width: 100%;width: 450px;">
+
+## Step 3.6 – Select the Destination Collection
+
+After clicking Start Submission:
+
+1. Select the following collection:
+
+   **Computer Science (Final Year Projects 2026)**
+
+2. The imported publication will now be added to the selected collection's submission workflow.
+
+**Important:** Selecting the collection identifies where the repository item will be submitted. It is not yet publicly published.
+
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-9.png" alt="image" style="max-width: 100%;width: 450px;">
+
+
+## Step 3.7 – Complete the Submission Details
+
+The submission form will appear.
+
+1. Fill in all required metadata fields.
+2. Enter the required publication and author information.
+3. Review the imported ORCID metadata.
+4. Correct or complete any missing information.
+5. Attach the required document/file.
+6. Verify that all mandatory fields have been completed.
+
+## Step 3.8 – Review and Deposit
+
+Before submitting:
+
+1. Review all entered metadata.
+2. Check the attached document.
+3. Confirm that the information is accurate.
+4. Click **Deposit** to submit the item.
+
+The submission is now sent to the repository workflow for review and approval.
+
+<img src="https://raw.githubusercontent.com/LEARN-LK/DSpace/main/imgs/orcid-sinc-10.png" alt="image" style="max-width: 100%;width: 450px;">
+
+---
+
+## Step 3.9 – Repository Approval Workflow
+
+After the submitter deposits the item, it follows the configured DSpace editorial workflow.
+
+The item passes through the following stages:
+
+### Stage 1 – Submitter
+
+- Completes the submission form.
+- Enters the required metadata.
+- Attaches the document.
+- Reviews the submission.
+- Clicks Deposit.
+
+**Result:** The item enters the review workflow.
+
+### Stage 2 – Reviewer
+
+- Opens the submitted item.
+- Reviews the metadata and attached document.
+- Checks the submission details.
+- Approves the submission.
+
+**Result:** The item moves to the Editor.
+
+### Stage 3 – Editor
+
+- Reviews the item after the Reviewer approval.
+- Checks the metadata and document.
+- Approves the submission.
+
+**Result:** The item moves to the Final Editor.
+
+### Stage 4 – Final Editor
+
+- Performs the final review.
+- Verifies the submission information.
+- Gives final approval.
+
+**Result:** The item becomes published and publicly visible in the **Computer Science (Final Year Projects 2026)** collection.
+
+---
+
+## Step 3.10 – Verify the Published Item
+
+After Final Editor approval:
+
+1. Open the LEARN DSpace repository.
+2. Navigate to **Communities & Collections**.
+3. Open the relevant community.
+4. Select **Computer Science (Final Year Projects 2026)**.
+5. Find the published item.
+6. Open the item.
+7. Verify its metadata and attached document.
+
+The imported ORCID publication has now completed the repository submission and approval process and is publicly available.
+
+**Final Workflow:**
+
+ORCID Import → Select Publication → Start Submission → Select Collection → Complete Metadata → Attach File → Review → Deposit → Submitter → Reviewer Approval → Editor Approval → Final Editor Approval → Published and Publicly Visible.
+
+
+
+
+
+<!--
 
 ## **Part 4 – Find imported ORCID publications in DSpace**
 
@@ -206,7 +314,7 @@ Use the top navigation:
 5. Review the metadata.
 
 
-<!--
+
 ## **Part 5 – Connect your DSpace researcher profile with ORCID**
 
 This is different from simply logging in with ORCID.
