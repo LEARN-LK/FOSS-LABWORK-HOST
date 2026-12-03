@@ -1,4 +1,4 @@
-# **CORCID Integration with LEARN DSpace-CRIS 8 (synchronization)**
+# **ORCID Integration with LEARN DSpace-CRIS 8 (synchronization)**
 
 
 **LEARN DSpace-CRIS 8**
