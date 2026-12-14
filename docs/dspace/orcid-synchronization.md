@@ -1,6 +1,16 @@
 # **ORCID Integration with LEARN DSpace-CRIS 8 (synchronization)**
 
 
+### Video Guide : ORCID Integration with LEARN DSpace-CRIS 8 (synchronization)
+
+<iframe width="560" height="315" src="https://ltube.ac.lk/embed?m=NZhCGDsyJ" frameborder="0" allowfullscreen></iframe>
+
+
+---
+
+
+
+
 **LEARN DSpace-CRIS 8**
 
 [repo.ac.lk](https://repo.ac.lk/?utm_source=chatgpt.com)
